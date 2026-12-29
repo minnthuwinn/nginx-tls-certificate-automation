@@ -1,8 +1,12 @@
 # IP-011 · Automated TLS certificate deployment across three NGINX load balancers
 
-**Production infrastructure · Python · NGINX · TLS · Certificate provider API**
+**Production infrastructure · Python · NGINX · TLS · Namecheap API · ZeroSSL API**
 
-I used a Python workflow to deploy a reissued certificate to three production NGINX load balancers. After each graceful reload, I checked the certificate presented by that server. **All three live fingerprints matched the expected certificate in one operator-triggered run.**
+I tested both the Namecheap and ZeroSSL APIs and use both in production for TLS certificate automation.
+
+## Recorded Namecheap rollout
+
+After DNS validation and certificate reissue through Namecheap, I used a Python workflow to deploy a reissued certificate to three production NGINX load balancers. After each graceful reload, I checked the certificate presented by that server. **All three live fingerprints matched the expected certificate in one operator-triggered run.**
 
 ## Why check each server?
 
@@ -14,11 +18,11 @@ A precheck timed out on one server. The same server answered HTTPS on its servic
 
 ## Deployment architecture
 
-Logical view with synthetic labels. Each arrow represents the same per-server procedure, run sequentially.
+The diagram shows the recorded Namecheap deployment. Server labels are synthetic.
 
 ```mermaid
 flowchart TD
-    C["Reissued certificate"] --> W["Python deployment worker"]
+    C["Namecheap reissued certificate"] --> W["Python deployment worker"]
     W --> P{"All targets pass prechecks?"}
     P -->|No| H["Stop and check the TLS probe path"]
     P -->|Yes| S["Process one server at a time"]
@@ -42,6 +46,6 @@ flowchart TD
 
 All three servers passed configuration checks and live verification. The worker returned to idle without invoking rollback. Two notification retries remained queued.
 
-This case covers one production rollout. A later unattended reissue and deployment cycle remains unverified. The separate IP-008 case covers reverse proxy and staging behavior.
+The deployment records cover one operator-triggered Namecheap run. ZeroSSL production use is based on my operational experience. The three-server result applies only to the recorded Namecheap run.
 
 [Implementation decisions](docs/implementation.md) · [Validation and evidence limits](docs/validation.md)

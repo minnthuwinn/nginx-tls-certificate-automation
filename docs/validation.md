@@ -1,6 +1,12 @@
 # Validation and evidence limits
 
-The tables summarize operator-reported console results. Server labels are synthetic. No production output or certificate identifiers are reproduced.
+| Scope | Evidence |
+|---|---|
+| Namecheap and ZeroSSL API testing and production use | Confirmed by the engineer operating the system |
+| Namecheap DNS validation, reissue and one operator-triggered rollout | Recorded console results |
+| Three live certificate fingerprint matches | Recorded for the Namecheap rollout only |
+
+The tables below summarize the Namecheap run. Server labels are synthetic. No production output or certificate identifiers are reproduced.
 
 ## Before installation
 
@@ -22,7 +28,7 @@ The three matches establish which certificate each tested endpoint presented at 
 
 ## Limits of the evidence
 
-- **Scheduling.** One operator-triggered deployment succeeded. Confirming recurrence would require a later scheduler-triggered run covering reissue, validation, installation and live checks on all three servers.
+- **Execution.** The record covers one operator-triggered run. It does not establish recurring unattended execution.
 - **Recovery.** Backups completed. Rollback was never exercised during this run.
 - **Availability.** Graceful reloads completed. No continuous traffic measurements establish uninterrupted service.
 - **Diagnosis.** The two probe paths behaved differently. The underlying reason for the timeout remains open.

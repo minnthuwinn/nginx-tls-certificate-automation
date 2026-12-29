@@ -1,8 +1,12 @@
 # Implementation decisions
 
+## Production API integrations
+
+I tested the Namecheap API and ZeroSSL API and use both in production for certificate automation. The following sequence describes the documented Namecheap run.
+
 ## Separate issuance from installation
 
-The preparation work included certificate provider API checks, a certificate signing request, DNS validation and reissue. I reused the existing key for this change. The deployment step consumed the prepared certificate. Retrying a failed reachability check did not require another reissue, DNS change or key rotation.
+The preparation work included Namecheap API checks, a certificate signing request, DNS validation and reissue. I reused the existing key for this change. The deployment step consumed the prepared certificate. Retrying a failed reachability check did not require another reissue, DNS change or key rotation.
 
 ## Check the probe before changing the server
 
